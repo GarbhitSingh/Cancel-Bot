@@ -1,0 +1,28 @@
+{
+  "name": "@nim-code/core",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.23.3",
+    "better-sqlite3": "^11.3.0",
+    "glob": "^10.4.5",
+    "openai": "^4.76.0",
+    "ripgrep-bin": "^13.0.0",
+    "@nim-code/shared": "workspace:*",
+    "@nim-code/nim-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "@types/node": "^20.17.0",
+    "@types/better-sqlite3": "^7.6.11"
+  }
+}

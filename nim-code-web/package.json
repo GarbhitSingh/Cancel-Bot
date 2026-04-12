@@ -1,0 +1,27 @@
+{
+  "name": "nim-code-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NIM Code Web — AI Coding Agent powered by NVIDIA NIM",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "clean": "turbo clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.5.4",
+    "@types/node": "^20.17.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3", "ripgrep-bin", "sharp", "unrs-resolver"],
+    "ignoredBuiltDependencies": []
+  }
+}

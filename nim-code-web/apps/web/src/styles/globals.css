@@ -1,0 +1,524 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOVA — Design System  |  AntiGravity Mission Control Theme
+   Inspired by Google AntiGravity IDE's deep space dark + agent-first UI
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── Tailwind HSL semantic tokens ─────────────────────────────────────── */
+    --background:             220 52% 6%;
+    --foreground:             215 40% 87%;
+    --card:                   220 48% 9%;
+    --card-foreground:        215 40% 87%;
+    --primary:                82 100% 36%;
+    --primary-foreground:     0 0% 5%;
+    --secondary:              220 42% 13%;
+    --secondary-foreground:   215 28% 62%;
+    --muted:                  220 40% 11%;
+    --muted-foreground:       215 22% 43%;
+    --accent:                 220 42% 14%;
+    --accent-foreground:      215 40% 87%;
+    --destructive:            0 68% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border:                 220 40% 16%;
+    --input:                  220 44% 12%;
+    --ring:                   82 100% 36%;
+    --radius:                 0.5rem;
+
+    /* ── Direct color palette ─────────────────────────────────────────────── */
+    --nova-bg:        #070D1B;
+    --nova-surface:   #0B1526;
+    --nova-card:      #0F1D30;
+    --nova-card-2:    #132236;
+    --nova-border:    #1B2D44;
+    --nova-border-2:  #243A57;
+    --nova-text:      #C6D8EE;
+    --nova-text-2:    #658099;
+    --nova-text-3:    #3C5570;
+
+    /* Brand colors */
+    --nvidia:   #76B900;
+    --nvidia-d: #538200;
+    --cyan:     #22D3EE;
+    --blue:     #3B82F6;
+    --purple:   #8B5CF6;
+    --amber:    #F59E0B;
+    --red:      #EF4444;
+    --green:    #22C55E;
+    --orange:   #F97316;
+  }
+}
+
+/* ── Base Reset ──────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border box-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    height: -webkit-fill-available;
+    /* Prevent text resize on orientation change */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply antialiased text-foreground;
+    height: 100%;
+    height: -webkit-fill-available;
+    background-color: var(--nova-bg);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(118,185,0,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(34,211,238,0.04) 0%, transparent 55%);
+    overflow: hidden;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(118,185,0,0.25);
+    color: #fff;
+  }
+
+  /* Scrollbar — minimal, system-like */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* Focus visible — keyboard navigation */
+  :focus-visible {
+    outline: 2px solid rgba(118,185,0,0.6);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Typography ──────────────────────────────────────────────────────────── */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--nova-text);
+  }
+
+  body, p, span, div, button, input, textarea, select {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  }
+}
+
+/* ── Card System ─────────────────────────────────────────────────────────── */
+@layer components {
+  /* Base card — clean bordered surface */
+  .nova-card {
+    background: var(--nova-card);
+    border: 1px solid var(--nova-border);
+    border-radius: 12px;
+  }
+
+  .nova-card-2 {
+    background: var(--nova-card-2);
+    border: 1px solid var(--nova-border);
+    border-radius: 10px;
+  }
+
+  /* Surface — slightly elevated */
+  .nova-surface {
+    background: var(--nova-surface);
+    border: 1px solid var(--nova-border);
+  }
+
+  /* Accent cards by color */
+  .nova-card-green {
+    background: rgba(118,185,0,0.06);
+    border: 1px solid rgba(118,185,0,0.18);
+    border-radius: 12px;
+  }
+
+  .nova-card-cyan {
+    background: rgba(34,211,238,0.06);
+    border: 1px solid rgba(34,211,238,0.18);
+    border-radius: 12px;
+  }
+
+  .nova-card-red {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.18);
+    border-radius: 12px;
+  }
+
+  .nova-card-amber {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.18);
+    border-radius: 12px;
+  }
+
+  .nova-card-blue {
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.18);
+    border-radius: 12px;
+  }
+
+  .nova-card-purple {
+    background: rgba(139,92,246,0.06);
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 12px;
+  }
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    background: var(--nvidia);
+    color: #000;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.15s ease;
+    box-shadow: 0 0 0 0 rgba(118,185,0,0);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #88d400;
+    box-shadow: 0 0 20px rgba(118,185,0,0.35);
+  }
+  .btn-primary:active:not(:disabled) {
+    background: var(--nvidia-d);
+    transform: translateY(1px);
+  }
+  .btn-primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--nova-text-2);
+    transition: all 0.12s ease;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--nova-text);
+    border-color: var(--nova-border);
+  }
+
+  .btn-danger {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.25);
+    color: #F87171;
+    border-radius: 8px;
+    transition: all 0.12s ease;
+  }
+  .btn-danger:hover {
+    background: rgba(239,68,68,0.18);
+    box-shadow: 0 0 16px rgba(239,68,68,0.2);
+  }
+
+  .btn-stop {
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.25);
+    color: #FB923C;
+    border-radius: 8px;
+    transition: all 0.12s ease;
+  }
+  .btn-stop:hover {
+    background: rgba(249,115,22,0.2);
+    box-shadow: 0 0 16px rgba(249,115,22,0.2);
+  }
+}
+
+/* ── Status Indicators ───────────────────────────────────────────────────── */
+@layer components {
+  .status-dot-online {
+    background: var(--nvidia);
+    box-shadow: 0 0 6px rgba(118,185,0,0.8), 0 0 12px rgba(118,185,0,0.4);
+  }
+  .status-dot-processing {
+    background: var(--cyan);
+    box-shadow: 0 0 6px rgba(34,211,238,0.8), 0 0 12px rgba(34,211,238,0.4);
+  }
+  .status-dot-idle {
+    background: #334155;
+  }
+  .status-dot-error {
+    background: var(--red);
+    box-shadow: 0 0 6px rgba(239,68,68,0.7);
+  }
+}
+
+/* ── Telemetry (monospace log) ───────────────────────────────────────────── */
+@layer components {
+  .telemetry-log {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .log-info    { color: var(--cyan); }
+  .log-success { color: var(--nvidia); }
+  .log-warning { color: var(--amber); }
+  .log-error   { color: var(--red); }
+  .log-system  { color: var(--purple); }
+  .log-muted   { color: var(--nova-text-3); }
+}
+
+/* ── Input ───────────────────────────────────────────────────────────────── */
+@layer components {
+  .nova-input {
+    background: var(--nova-surface);
+    border: 1px solid var(--nova-border);
+    border-radius: 8px;
+    color: var(--nova-text);
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    outline: none;
+  }
+  .nova-input:focus, .nova-input:focus-within {
+    border-color: rgba(118,185,0,0.4);
+    box-shadow: 0 0 0 3px rgba(118,185,0,0.08);
+  }
+  .nova-input::placeholder {
+    color: var(--nova-text-3);
+  }
+
+  .command-bar {
+    background: var(--nova-card);
+    border: 1px solid var(--nova-border);
+    border-radius: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .command-bar:focus-within {
+    border-color: rgba(118,185,0,0.35);
+    box-shadow: 0 0 0 3px rgba(118,185,0,0.07), 0 4px 24px rgba(0,0,0,0.3);
+  }
+}
+
+/* ── Badges / Pills ──────────────────────────────────────────────────────── */
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge-green {
+    background: rgba(118,185,0,0.12);
+    color: var(--nvidia);
+    border: 1px solid rgba(118,185,0,0.2);
+  }
+  .badge-cyan {
+    background: rgba(34,211,238,0.1);
+    color: var(--cyan);
+    border: 1px solid rgba(34,211,238,0.2);
+  }
+  .badge-red {
+    background: rgba(239,68,68,0.1);
+    color: #F87171;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+  .badge-amber {
+    background: rgba(245,158,11,0.1);
+    color: #FBB040;
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .badge-purple {
+    background: rgba(139,92,246,0.1);
+    color: #A78BFA;
+    border: 1px solid rgba(139,92,246,0.2);
+  }
+  .badge-muted {
+    background: rgba(255,255,255,0.05);
+    color: var(--nova-text-2);
+    border: 1px solid var(--nova-border);
+  }
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-fade-in {
+    animation: novaFadeIn 0.18s ease-out both;
+  }
+  .animate-slide-up {
+    animation: novaSlideUp 0.20s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .animate-slide-in-left {
+    animation: novaSlideInLeft 0.25s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .animate-slide-in-right {
+    animation: novaSlideInRight 0.25s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .animate-scale-in {
+    animation: novaScaleIn 0.15s ease-out both;
+  }
+  .animate-pulse-dot {
+    animation: novaPulseDot 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes novaFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes novaSlideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes novaSlideInLeft {
+  from { transform: translateX(-16px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes novaSlideInRight {
+  from { transform: translateX(16px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes novaScaleIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+@keyframes novaPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+@keyframes novaCursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes novaRingPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(118,185,0,0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(118,185,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(118,185,0,0); }
+}
+@keyframes novaSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Utility classes for animations */
+.cursor-blink     { animation: novaCursorBlink 1s step-end infinite; }
+.ring-pulse-green { animation: novaRingPulse 2s ease-out infinite; }
+.spin             { animation: novaSpin 1s linear infinite; }
+
+/* ── Prose (Markdown) ────────────────────────────────────────────────────── */
+.nova-prose {
+  color: var(--nova-text);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.nova-prose p { margin: 0.5em 0; }
+.nova-prose p:first-child { margin-top: 0; }
+.nova-prose p:last-child { margin-bottom: 0; }
+.nova-prose h1, .nova-prose h2, .nova-prose h3 {
+  font-weight: 700;
+  margin: 1em 0 0.4em;
+  color: #E2EEF8;
+}
+.nova-prose h1 { font-size: 1.2em; }
+.nova-prose h2 { font-size: 1.1em; }
+.nova-prose h3 { font-size: 1em; }
+.nova-prose code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82em;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: #93C5FD;
+}
+.nova-prose pre {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--nova-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+.nova-prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.8em;
+  color: var(--nova-text);
+}
+.nova-prose ul, .nova-prose ol {
+  padding-left: 1.4em;
+  margin: 0.4em 0;
+}
+.nova-prose li { margin: 0.25em 0; }
+.nova-prose li::marker { color: var(--nvidia); }
+.nova-prose a { color: var(--cyan); text-decoration: none; }
+.nova-prose a:hover { text-decoration: underline; }
+.nova-prose strong { color: #E8F0FC; font-weight: 600; }
+.nova-prose blockquote {
+  border-left: 2px solid var(--nova-border-2);
+  padding-left: 12px;
+  color: var(--nova-text-2);
+  margin: 0.5em 0;
+}
+.nova-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  margin: 0.8em 0;
+}
+.nova-prose th, .nova-prose td {
+  border: 1px solid var(--nova-border);
+  padding: 6px 12px;
+  text-align: left;
+}
+.nova-prose th {
+  background: var(--nova-card-2);
+  color: var(--nova-text);
+  font-weight: 600;
+}
+.nova-prose hr {
+  border: none;
+  border-top: 1px solid var(--nova-border);
+  margin: 1em 0;
+}
+
+/* ── Scrollable areas ────────────────────────────────────────────────────── */
+.nova-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Drawer backdrop ─────────────────────────────────────────────────────── */
+.nova-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 40;
+}
+
+/* ── Context window progress ─────────────────────────────────────────────── */
+.ctx-bar {
+  height: 2px;
+  background: var(--nova-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.ctx-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s ease, background-color 0.3s ease;
+}
